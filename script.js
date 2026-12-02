@@ -3,6 +3,9 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const previewMode = new URLSearchParams(window.location.search).has('preview');
 const worlds = [...document.querySelectorAll('.world')];
 const transition = document.querySelector('.route-transition');
+const gateway = document.querySelector('.gateway');
+const choiceAxis = document.querySelector('.choice-axis');
+const mobileLayout = window.matchMedia('(max-width: 760px)');
 
 if (!reduceMotion && !previewMode && window.Lenis) {
   const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.85 });
@@ -50,6 +53,117 @@ worlds.forEach((world) => {
     world.style.setProperty('--mx', `${((event.clientX - rect.left) / rect.width - .5) * -16}px`);
     world.style.setProperty('--my', `${((event.clientY - rect.top) / rect.height - .5) * -12}px`);
   }, { passive: true });
+});
+
+let mobileSplit = 50;
+let dragStartX = 0;
+let isDragging = false;
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+const splitDescription = (value) => {
+  if (value >= 58) return 'Больше места Хинкальной';
+  if (value <= 42) return 'Больше места Пиросмани';
+  return 'Оба ресторана поровну';
+};
+
+const setMobileSplit = (value) => {
+  mobileSplit = clamp(value, 28, 72);
+  document.documentElement.style.setProperty('--mobile-split', `${mobileSplit}%`);
+  choiceAxis?.setAttribute('aria-valuenow', String(Math.round(mobileSplit)));
+  choiceAxis?.setAttribute('aria-valuetext', splitDescription(mobileSplit));
+};
+
+const setChoiceAxisMode = () => {
+  if (!choiceAxis) return;
+  if (mobileLayout.matches) {
+    choiceAxis.removeAttribute('aria-hidden');
+    choiceAxis.setAttribute('role', 'slider');
+    choiceAxis.setAttribute('tabindex', '0');
+    choiceAxis.setAttribute('aria-label', 'Соотношение ширины ресторанов');
+    choiceAxis.setAttribute('aria-valuemin', '28');
+    choiceAxis.setAttribute('aria-valuemax', '72');
+    setMobileSplit(mobileSplit);
+    return;
+  }
+  choiceAxis.setAttribute('aria-hidden', 'true');
+  choiceAxis.removeAttribute('role');
+  choiceAxis.removeAttribute('tabindex');
+  choiceAxis.removeAttribute('aria-label');
+  choiceAxis.removeAttribute('aria-valuemin');
+  choiceAxis.removeAttribute('aria-valuemax');
+  choiceAxis.removeAttribute('aria-valuenow');
+  choiceAxis.removeAttribute('aria-valuetext');
+};
+
+setChoiceAxisMode();
+
+const snapMobileSplit = () => {
+  const destination = mobileSplit < 43 ? 32 : mobileSplit > 57 ? 68 : 50;
+  body.classList.remove('is-dragging');
+  setMobileSplit(destination);
+};
+
+const updateSplitFromPointer = (clientX) => {
+  const rect = gateway.getBoundingClientRect();
+  setMobileSplit(((clientX - rect.left) / rect.width) * 100);
+};
+
+choiceAxis?.addEventListener('pointerdown', (event) => {
+  if (!mobileLayout.matches) return;
+  event.preventDefault();
+  event.stopPropagation();
+  isDragging = true;
+  dragStartX = event.clientX;
+  body.classList.add('is-dragging');
+  choiceAxis.setPointerCapture(event.pointerId);
+  updateSplitFromPointer(event.clientX);
+});
+
+choiceAxis?.addEventListener('pointermove', (event) => {
+  if (!isDragging || !mobileLayout.matches) return;
+  event.preventDefault();
+  updateSplitFromPointer(event.clientX);
+});
+
+const finishDividerDrag = (event) => {
+  if (!isDragging) return;
+  isDragging = false;
+  if (choiceAxis.hasPointerCapture?.(event.pointerId)) choiceAxis.releasePointerCapture(event.pointerId);
+  snapMobileSplit();
+};
+
+choiceAxis?.addEventListener('pointerup', finishDividerDrag);
+choiceAxis?.addEventListener('pointercancel', finishDividerDrag);
+choiceAxis?.addEventListener('lostpointercapture', () => {
+  if (!isDragging) return;
+  isDragging = false;
+  snapMobileSplit();
+});
+
+choiceAxis?.addEventListener('click', (event) => {
+  if (mobileLayout.matches && Math.abs(event.clientX - dragStartX) > 3) event.preventDefault();
+  event.stopPropagation();
+});
+
+choiceAxis?.addEventListener('keydown', (event) => {
+  if (!mobileLayout.matches) return;
+  let destination = mobileSplit;
+  if (event.key === 'ArrowLeft') destination -= 4;
+  else if (event.key === 'ArrowRight') destination += 4;
+  else if (event.key === 'Home') destination = 32;
+  else if (event.key === 'End') destination = 68;
+  else if (event.key === 'Enter' || event.key === ' ') destination = 50;
+  else return;
+  event.preventDefault();
+  setMobileSplit(destination);
+});
+
+mobileLayout.addEventListener('change', (event) => {
+  body.classList.remove('is-dragging');
+  isDragging = false;
+  if (event.matches) setMobileSplit(50);
+  setChoiceAxisMode();
 });
 
 document.querySelectorAll('.world__hitarea').forEach((link) => {

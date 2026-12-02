@@ -2,14 +2,14 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Два грузинских дома. Выберите Хинкальную №1 или кафе Пиросмани." />
     <meta name="theme-color" content="#10130f" />
     <title>Два дома. Одна Грузия.</title>
     <script>if (!location.search.includes('preview=1')) document.documentElement.classList.add('js');</script>
     <link rel="preload" as="image" href="./assets/hero-khinkali.webp" />
     <link rel="preload" as="image" href="./assets/hero-pirosmani.webp" />
-    <link rel="stylesheet" href="./styles.css?v=5" />
+    <link rel="stylesheet" href="./styles.css?v=6" />
   </head>
   <body>
     <div class="preloader" aria-hidden="true">
@@ -62,7 +62,12 @@
 
       <div class="choice-axis" aria-hidden="true">
         <div class="choice-axis__line"></div>
-        <div class="choice-axis__disc"><span>выберите</span><b>×</b><span>свой дом</span></div>
+        <div class="choice-axis__disc">
+          <span class="choice-axis__desktop-label">выберите</span>
+          <b class="choice-axis__cross">×</b>
+          <span class="choice-axis__desktop-label">свой дом</span>
+          <span class="choice-axis__mobile-arrows" aria-hidden="true">‹ <i>тяните</i> ›</span>
+        </div>
         <div class="choice-axis__line"></div>
       </div>
     </main>
@@ -70,6 +75,6 @@
     <div class="route-transition" aria-hidden="true"><div class="route-transition__word">Гамарджоба</div></div>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-    <script src="./script.js?v=7"></script>
+    <script src="./script.js?v=8"></script>
   </body>
 </html>

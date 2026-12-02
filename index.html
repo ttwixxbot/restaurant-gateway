@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Два грузинских дома. Выберите Хинкальную №1 или кафе Пиросмани." />
+    <meta name="theme-color" content="#10130f" />
+    <title>Два дома. Одна Грузия.</title>
+    <script>if (!location.search.includes('preview=1')) document.documentElement.classList.add('js');</script>
+    <link rel="preload" as="image" href="./assets/hero-khinkali.webp" />
+    <link rel="preload" as="image" href="./assets/hero-pirosmani.webp" />
+    <link rel="stylesheet" href="./styles.css?v=5" />
+  </head>
+  <body>
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader__inner">
+        <p>საქართველო</p>
+        <div class="preloader__rule"><i></i></div>
+        <h1>Два дома.<br /><em>Одна Грузия.</em></h1>
+      </div>
+    </div>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="pointer-light" aria-hidden="true"></div>
+
+    <header class="nav">
+      <p class="nav__meta">Грузинская кухня<br />с 2004 года</p>
+      <a class="nav__monogram" href="./" aria-label="Два дома — главная">
+        <span>ორი</span><i></i><strong>ДОМА</strong>
+      </a>
+      <p class="nav__meta nav__meta--right">Донецк<br />Двери открыты</p>
+    </header>
+
+    <main class="gateway" aria-label="Выберите ресторан">
+      <section class="world world--khinkali" data-world="khinkalnaya">
+        <div class="world__media"><img src="./assets/hero-khinkali.webp" alt="Хинкали в тёплом свете грузинского дома" /></div>
+        <div class="world__veil"></div>
+        <a class="world__hitarea" href="https://ttwixx00.github.io/khinkalnaya-1/" aria-label="Открыть сайт Хинкальной №1"></a>
+        <div class="world__index" aria-hidden="true"><span>01</span><i></i><span>Тесто &amp; пар</span></div>
+        <div class="world__copy">
+          <p class="world__kicker">Дом, где собираются вместе</p>
+          <h2><span>Хинкальная</span><sup>№1</sup></h2>
+          <p class="world__text">Хинкали ручной лепки, семейные рецепты<br />и тепло настоящего грузинского застолья.</p>
+        </div>
+        <div class="brand-seal brand-seal--khinkali"><img src="./assets/khinkali-logo-transparent.png" alt="Логотип Хинкальной №1" /></div>
+        <div class="world__link" aria-hidden="true"><span>Войти</span><i>↗</i></div>
+      </section>
+
+      <section class="world world--pirosmani" data-world="pirosmani">
+        <div class="world__media"><img src="./assets/hero-pirosmani.webp" alt="Шашлык над живыми углями мангала" /></div>
+        <div class="world__veil"></div>
+        <a class="world__hitarea" href="https://ttwixxbot.github.io/pirosmani-delivery/?v=5" aria-label="Открыть сайт кафе Пиросмани"></a>
+        <div class="world__index" aria-hidden="true"><span>02</span><i></i><span>Уголь &amp; огонь</span></div>
+        <div class="world__copy">
+          <p class="world__kicker">Дом огня и щедрых вкусов</p>
+          <h2><span>Пиросмани</span></h2>
+          <p class="world__text">Мясо с живого огня, аромат углей<br />и характер большой грузинской кухни.</p>
+        </div>
+        <div class="brand-seal brand-seal--pirosmani"><img src="./assets/pirosmani-logo-transparent.png" alt="Логотип кафе Пиросмани" /></div>
+        <div class="world__link" aria-hidden="true"><span>Войти</span><i>↗</i></div>
+      </section>
+
+      <div class="choice-axis" aria-hidden="true">
+        <div class="choice-axis__line"></div>
+        <div class="choice-axis__disc"><span>выберите</span><b>×</b><span>свой дом</span></div>
+        <div class="choice-axis__line"></div>
+      </div>
+    </main>
+
+    <div class="route-transition" aria-hidden="true"><div class="route-transition__word">Гамарджоба</div></div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="./script.js?v=7"></script>
+  </body>
+</html>
